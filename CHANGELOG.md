@@ -1,3 +1,9 @@
+# PrettyTable 3.0.0 - February 12, 2026
+
+- Added `ColorTable` class for ANSI-colored table borders and text.
+- Added `Theme` class and `Themes` registry for customizable color schemes.
+- New `colortable` sub-module provides backward-compatible colored table functionality.
+
 # PrettyTable 1.0.1 and newer
 
 See GitHub Releases:

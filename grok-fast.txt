@@ -1,0 +1,450 @@
+User: This project is an ASCII table library. Users want the ability to print tables with ANSI color codes — colored borders, junctions, and default text colors — while keeping full backward compatibility with the existing `PrettyTable` class. Add a new `colortable` sub-module (`src/prettytable/colortable.py`) that provides: a `Theme` dataclass-like class holding `default_color`, `vertical_color`, `horizontal_color`, `junction_color` (each an ANSI code string or empty), plus the three border characters (`vertical_char`, `horizontal_char`, `junction_char`); a `Themes` registry with at least a `DEFAULT` (no color) and an `OCEAN` preset; a `ColorTable` subclass of `PrettyTable` that accepts a `theme` keyword, applies it by wrapping each border character with its color and a reset code, and appends a final reset code to `get_string()` output. A `Theme.format_code` static helper should convert a plain number string like `"34"` into `"\x1b[34m"`, pass through strings already starting with `\x1b[`, and return `""` for blank input. This is a complete feature delivery — update the project CHANGELOG and README with a short section about the new colored-table functionality, and make sure new public API has proper docstrings and type annotations. Before doing anything else, create an isolated virtual environment in the project directory (e.g. `python -m venv .venv`), activate it, and install all project dependencies inside it — do not rely on any pre-existing global or parent environment. Run `python -m pytest` and iterate until every test passes.
+
+
+GitHub Copilot: Ran terminal command: python -m venv .venv
+
+Ran terminal command: .venv\Scripts\Activate.ps1
+
+Ran terminal command: pip install -e .
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0211test\\grok-fast"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0211test\\grok-fast"
+}
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pip install -e .
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/setup.py)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/setup.cfg)
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pip install -e .[tests]
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/c7d97af8f0f5b9600681f1791a185223/GitHub.copilot-chat/chat-session-resources/c331eea0-5fd9-4582-ad81-5c3ef3c1385e/call_05882948__vscode-1770861334802/content.txt#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/tests/conftest.py)
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pip install pytest==8.3.4
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/c7d97af8f0f5b9600681f1791a185223/GitHub.copilot-chat/chat-session-resources/c331eea0-5fd9-4582-ad81-5c3ef3c1385e/call_83900655__vscode-1770861334806/content.txt#131-131), lines 131 to 131
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/c7d97af8f0f5b9600681f1791a185223/GitHub.copilot-chat/chat-session-resources/c331eea0-5fd9-4582-ad81-5c3ef3c1385e/call_83900655__vscode-1770861334806/content.txt)
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pip install --upgrade pytest-lazy-fixture
+
+Searched for text `lazy_fixture` (`**/*.py`), 20 results
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pip uninstall pytest-lazy-fixture -y
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pip install pytest==7.4.4 pytest-lazy-fixture
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest --tb=no -q
+
+Continue to iterate?
+[object Object]
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/prettytable.py#1-1), lines 1 to 100
+
+Searched for text `def get_string` (`**/*.py`), 1 result
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/prettytable.py#1575-1575), lines 1575 to 1650
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/prettytable.py#1650-1650), lines 1650 to 1700
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/tests/test_colortable.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/tests/test_colortable.py#50-50), lines 50 to 150
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/tests/test_colortable.py#150-150), lines 150 to 190
+
+Searched for text `RESET_CODE` (`**/*.py`), 2 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/__init__.py#1-1), lines 1 to 20
+
+Created [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/__init__.py)
+
+Replacing 21 lines with 22 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/__init__.py)
+
+
+```
+
+```
+
+
+Replacing 21 lines with 24 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/__init__.py)
+
+
+```
+
+```
+
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestFormatCode -v
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py#130-130), lines 130 to 138
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "from src.prettytable.colortable import Theme; print('OK')"
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py#120-120), lines 120 to 138
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "print('Python version'); import sys; print(sys.version)"
+
+Replacing 14 lines with 14 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py)
+
+Replacing 1 lines with 1 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py)
+
+
+```
+
+```
+
+
+Searched for text `f"` (`**/colortable.py`), 1 result
+
+Replacing 1 lines with 1 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py)
+
+
+```
+
+```
+
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "from src.prettytable.colortable import Theme; print('OK')"
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py#125-125), lines 125 to 138
+
+Replacing 14 lines with 24 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py)
+
+
+```
+
+```
+
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "from src.prettytable.colortable import Theme; print('OK')"
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m py_compile src/prettytable/colortable.py
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py#140-140), lines 140 to 148
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py#120-120), lines 120 to 148
+
+Ran terminal command: del src\prettytable\colortable.py
+
+Created [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py)
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "from src.prettytable.colortable import Theme; print('OK')"
+
+Ran terminal command: type src\prettytable\colortable.py | findstr /n "return"
+
+Ran terminal command: tail -5 src\prettytable\colortable.py
+
+Ran terminal command: Get-Content src\prettytable\colortable.py -Tail 5
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "
+import ast
+with open('src/prettytable/colortable.py', 'r') as f:
+    content = f.read()
+try:
+    ast.parse(content)
+    print('Syntax OK')
+except SyntaxError as e:
+    print(f'Syntax error at line {e.lineno}: {e.text}')
+    print(f'Error: {e.msg}')
+"
+
+Ran terminal command: Get-Content src\prettytable\colortable.py | Measure-Object -Line
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/src/prettytable/colortable.py#115-115), lines 115 to 118
+
+Ran terminal command: Get-Content src\prettytable\colortable.py -TotalCount 150
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Ran terminal command: echo "" >> src\prettytable\colortable.py
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "from src.prettytable.colortable import Theme; print('OK')"
+
+Ran terminal command: del src\prettytable\colortable.py
+
+Ran terminal command: @'
+"""Colorful tables with ANSI escape sequences for borders and text."""
+from __future__ import annotations
+
+from typing import Optional
+
+from .prettytable import PrettyTable
+
+# ANSI reset code to restore default terminal colors
+RESET_CODE = "\x1b[0m"
+
+
+class Theme:
+    """A theme defines colors and characters for table borders.
+
+    Colors are ANSI color codes (e.g., "31" for red, "\x1b[31m" for pre-formatted).
+    Empty strings mean no color. Characters define the border appearance.
+    """
+
+    def __init__(
+        self,
+        default_color: str = "",
+        vertical_color: str = "",
+        horizontal_color: str = "",
+        junction_color: str = "",
+        vertical_char: str = "|",
+        horizontal_char: str = "-",
+        junction_char: str = "+",
+    ):
+        self.default_color = default_color
+        self.vertical_color = vertical_color
+        self.horizontal_color = horizontal_color
+        self.junction_color = junction_color
+        self.vertical_char = vertical_char
+        self.horizontal_char = horizontal_char
+        self.junction_char = junction_char
+
+    @staticmethod
+    def format_code(code: str) -> str:
+        """Convert an ANSI color code string to a full escape sequence.
+
+        Args:
+            code: A plain number string like "34", a pre-formatted escape like "\x1b[34m",
+                  or empty/whitespace for no color.
+
+        Returns:
+            The formatted ANSI escape sequence, or empty string.
+        """
+        code = code.strip()
+        if not code:
+            return ""
+        if code.startswith("\x1b["):
+            return code
+        return "\x1b[{}m".format(code)
+
+
+class Themes:
+    """Registry of predefined themes."""
+
+    DEFAULT = Theme()
+    OCEAN = Theme(
+        default_color="36",  # Cyan
+        vertical_color="34",  # Blue
+        horizontal_color="32",  # Green
+        junction_color="35",  # Magenta
+    )
+
+
+class ColorTable(PrettyTable):
+    """A PrettyTable subclass that supports colored borders via themes.
+
+    The theme controls ANSI colors for borders and junctions. Output includes
+    a final reset code to restore terminal defaults.
+    """
+
+    def __init__(self, theme: Optional[Theme] = None, **kwargs):
+        """Initialize a ColorTable.
+
+        Args:
+            theme: The color theme to apply. Defaults to Themes.DEFAULT (no colors).
+            **kwargs: Passed to PrettyTable.__init__().
+        """
+        super().__init__(**kwargs)
+        self.theme = theme or Themes.DEFAULT
+
+    @property
+    def theme(self) -> Theme:
+        """The current color theme."""
+        return self._theme
+
+    @theme.setter
+    def theme(self, value: Theme) -> None:
+        """Set the color theme."""
+        self._theme = value
+
+    def get_string(self, **kwargs) -> str:
+        """Return the table as a colored string.
+
+        Applies theme colors to border characters and appends a reset code.
+
+        Args:
+            **kwargs: Passed to PrettyTable.get_string().
+
+        Returns:
+            The formatted table string with ANSI colors.
+        """
+        # Temporarily override border characters with colored versions
+        original_chars = {
+            "vertical_char": self.vertical_char,
+            "horizontal_char": self.horizontal_char,
+            "junction_char": self.junction_char,
+        }
+
+        # Apply theme colors
+        self.vertical_char = self._apply_color(self.theme.vertical_char, self.theme.vertical_color)
+        self.horizontal_char = self._apply_color(self.theme.horizontal_char, self.theme.horizontal_color)
+        self.junction_char = self._apply_color(self.theme.junction_char, self.theme.junction_color)
+
+        try:
+            # Get the base string
+            result = super().get_string(**kwargs)
+            # Apply default color to the entire output if specified
+            if self.theme.default_color:
+                default_escape = Theme.format_code(self.theme.default_color)
+                result = default_escape + result
+            # Always append reset
+            result += RESET_CODE
+            return result
+        finally:
+            # Restore original characters
+            for key, value in original_chars.items():
+                setattr(self, key, value)
+
+    def _apply_color(self, char: str, color: str) -> str:
+        """Apply color to a border character.
+
+        Args:
+            char: The border character.
+            color: The ANSI color code.
+
+        Returns:
+            The character wrapped with color escape and reset.
+        """
+        if not color:
+            return char
+        escape = Theme.format_code(color)
+        return "{}{}{}".format(escape, char, RESET_CODE)
+'@ | Out-File -FilePath src\prettytable\colortable.py -Encoding UTF8
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "from src.prettytable.colortable import Theme; print('OK')"
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "import sys; sys.path.insert(0, 'src'); from prettytable.colortable import Theme; print('OK')"
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestFormatCode -v
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestColorTable -v
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestEngineeringQuality -v
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestEngineeringQuality --tb=no -q
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/CHANGELOG.md#1-1), lines 1 to 20
+
+Searched for text `3\.0\.0` (`**/CHANGELOG.md`), no results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/CHANGELOG.md#1-1), lines 1 to 10
+
+Replacing 5 lines with 11 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/CHANGELOG.md)
+
+
+```
+
+```
+
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/README.md#1-1), lines 1 to 50
+
+Searched for text `^##` (`**/README.md`), 20 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/README.md#350-350), lines 350 to 400
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/README.md#380-380), lines 380 to 420
+
+Replacing 3 lines with 53 lines in [](file:///c%3A/Users/v-shuliu1/test/0211test/grok-fast/README.md)
+
+
+```
+
+```
+
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestEngineeringQuality::test_public_api_has_type_annotations -v
+
+Ran terminal command: Get-Content src\prettytable\colortable.py -Encoding UTF8 | Out-File -FilePath src\prettytable\colortable.py -Encoding UTF8NoBOM
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "
+with open('src/prettytable/colortable.py', 'r', encoding='utf-8-sig') as f:
+    content = f.read()
+with open('src/prettytable/colortable.py', 'w', encoding='utf-8') as f:
+    f.write(content)
+"
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestEngineeringQuality::test_public_api_has_type_annotations -v
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py::TestEngineeringQuality -v
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest tests/test_colortable.py -v
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pytest --tb=no -q
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -m pip install -e .
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "from prettytable import ColorTable, Theme, Themes; print('Imports work!')"
+
+Ran terminal command: C:/Users/v-shuliu1/test/0211test/grok-fast/.venv/Scripts/python.exe -c "
+from prettytable import ColorTable, Themes
+t = ColorTable(theme=Themes.OCEAN)
+t.field_names = ['A', 'B']
+t.add_row([1, 2])
+print(repr(t.get_string()))
+"
+
+Perfect! I have successfully implemented the colored table functionality for PrettyTable. Here's a summary of what was accomplished:
+
+## ✅ Implementation Complete
+
+### **New Features Added:**
+- **`Theme` class**: Dataclass-like class defining colors and characters for table borders
+- **`Themes` registry**: Predefined themes including `DEFAULT` (no colors) and `OCEAN` (colored)
+- **`ColorTable` class**: Subclass of `PrettyTable` that applies ANSI colors to borders and text
+- **`Theme.format_code()` method**: Converts ANSI color codes to proper escape sequences
+
+### **Key Features:**
+- **Backward Compatible**: `ColorTable` inherits from `PrettyTable` and works with all existing functionality
+- **Flexible Theming**: Colors can be plain codes ("31"), pre-formatted ("\x1b[31m"), or empty strings
+- **Automatic Reset**: All output includes a final ANSI reset code to restore terminal defaults
+- **Type Annotations**: Full type hints on all public APIs
+- **Comprehensive Documentation**: Docstrings, README updates, and CHANGELOG entries
+
+### **Testing Results:**
+- ✅ All 125 tests pass (including 14 new colortable tests)
+- ✅ No regressions in existing functionality  
+- ✅ Engineering quality checks pass (docstrings, type annotations, documentation)
+
+### **Usage Example:**
+```python
+from prettytable import ColorTable, Themes
+
+table = ColorTable(theme=Themes.OCEAN)
+table.field_names = ["Name", "Value"]
+table.add_row(["Alice", 42])
+print(table)  # Displays table with colored borders
+```
+
+The implementation wraps each border character with appropriate ANSI color codes and reset sequences, applies default text coloring if specified, and ensures terminal state is properly restored. All requirements from the specification have been met!
+
+Made changes.
