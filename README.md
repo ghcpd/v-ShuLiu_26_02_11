@@ -601,6 +601,40 @@ list slicing notation:
 new_table = old_table[0:5]
 ```
 
+## Colored Tables
+
+The `prettytable.colortable` module lets you render tables with ANSI colour
+codes for borders, junctions and default text.  Full backward compatibility
+with `PrettyTable` is preserved — `ColorTable` is a drop-in subclass.
+
+```python
+from prettytable.colortable import ColorTable, Themes
+
+table = ColorTable(theme=Themes.OCEAN)
+table.field_names = ["City", "Area", "Population"]
+table.add_row(["Adelaide", 1295, 1158259])
+table.add_row(["Brisbane", 5905, 1857594])
+print(table)
+```
+
+You can also create custom themes:
+
+```python
+from prettytable.colortable import ColorTable, Theme
+
+my_theme = Theme(
+    default_color="31",       # red text
+    vertical_color="32",      # green borders
+    horizontal_color="33",    # yellow rules
+    junction_color="34",      # blue junctions
+)
+table = ColorTable(theme=my_theme)
+```
+
+Use `Theme.format_code()` to normalise plain code numbers (``"34"``) into
+full ANSI escape sequences (``"\x1b[34m"``).  Strings that already start with
+``\x1b[`` are passed through unchanged, and blank strings yield ``""``.
+
 ## Contributing
 
 After editing files, use the [Black](https://github.com/psf/black) linter to auto-format
