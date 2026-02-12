@@ -386,6 +386,56 @@ In addition to `MSWORD_FRIENDLY` you can use these in-built styles for your tabl
 
 Other styles are likely to appear in future releases.
 
+### Adding colors to your table
+
+PrettyTable supports ANSI-colored borders and text through the `ColorTable` class.
+This allows you to create visually appealing tables with colored borders, junctions,
+and default text colors while maintaining full backward compatibility.
+
+#### Basic usage
+
+```python
+from prettytable import ColorTable, Themes
+
+# Create a colored table with the OCEAN theme
+table = ColorTable(theme=Themes.OCEAN)
+table.field_names = ["Name", "Age", "City"]
+table.add_row(["Alice", 25, "New York"])
+table.add_row(["Bob", 30, "London"])
+table.add_row(["Charlie", 35, "Paris"])
+
+print(table)  # Prints a table with colored borders
+```
+
+#### Custom themes
+
+You can create custom themes by defining colors for borders and text:
+
+```python
+from prettytable import ColorTable, Theme
+
+# Create a custom theme
+my_theme = Theme(
+    default_color="32",  # Green text
+    vertical_color="34",  # Blue vertical borders
+    horizontal_color="31",  # Red horizontal borders
+    junction_color="35",  # Magenta junctions
+)
+
+table = ColorTable(theme=my_theme)
+# ... add data and print
+```
+
+Colors can be specified as:
+- Plain ANSI codes (e.g., `"31"` for red)
+- Pre-formatted escape sequences (e.g., `"\x1b[31m"`)
+- Empty strings for no color
+
+#### Predefined themes
+
+- `Themes.DEFAULT` - No colors (same as regular PrettyTable)
+- `Themes.OCEAN` - Blue, green, cyan, and magenta color scheme
+
 ### Changing the appearance of your table - the hard way
 
 If you want to display your table in a style other than one of the in-built styles

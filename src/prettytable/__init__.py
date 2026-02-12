@@ -19,6 +19,7 @@ from .prettytable import (
     from_html_one,
     from_json,
 )
+from .colortable import ColorTable, Theme, Themes
 
 __all__ = [
     "ALL",
@@ -40,6 +41,9 @@ __all__ = [
     "from_html",
     "from_html_one",
     "from_json",
+    "ColorTable",
+    "Theme",
+    "Themes",
 ]
 
 try:
