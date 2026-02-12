@@ -4,6 +4,10 @@ See GitHub Releases:
 
 - https://github.com/jazzband/prettytable/releases
 
+## Unreleased
+
+- Add `ColorTable` and `colortable.Theme` registry to support ANSI-coloured borders, junctions and optional default text colouring (backwards compatible with `PrettyTable`).
+
 # PrettyTable 1.0 - October 4, 2020
 
 - Dropped support for EOL Python 2.4-2.6 and 3.0-3.4.
