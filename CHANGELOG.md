@@ -1,3 +1,17 @@
+# Unreleased
+
+## New: ColorTable — ANSI colour support
+
+Added `prettytable.colortable` module with:
+
+- **`Theme`** — dataclass-like configuration holding ANSI colour codes
+  (`default_color`, `vertical_color`, `horizontal_color`, `junction_color`) and
+  the three border characters.
+- **`Themes`** — registry of built-in presets (`DEFAULT`, `OCEAN`).
+- **`ColorTable`** — `PrettyTable` subclass that wraps border characters with
+  ANSI colour codes and appends a reset code to rendered output.
+- `Theme.format_code()` static helper to normalise colour code strings.
+
 # PrettyTable 1.0.1 and newer
 
 See GitHub Releases:
