@@ -187,6 +187,27 @@ This string is guaranteed to look exactly the same as what would be printed by d
 `print(x)`. You can now do all the usual things you can do with a string, like write
 your table to a file or insert it into a GUI.
 
+### Colored tables
+
+If your terminal supports ANSI colours you can use the new `ColorTable` class to
+render coloured borders and optionally tint the table text. The `ColorTable` is a
+backwards-compatible subclass of `PrettyTable` which accepts a `theme` keyword and
+renders border characters wrapped in ANSI colour sequences.
+
+Example:
+
+```python
+from prettytable.colortable import ColorTable, Themes
+
+t = ColorTable(theme=Themes.OCEAN)
+t.field_names = ["A", "B"]
+t.add_row([1, 2])
+print(t)
+```
+
+This will print a table whose border segments contain ANSI escape sequences for the
+chosen theme (and the output string ends with a reset code to avoid leaking colours).
+
 #### Controlling which data gets displayed
 
 If you like, you can restrict the output of `print(x)` or `x.get_string` to only the

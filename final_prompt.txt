@@ -1,0 +1,78 @@
+Role & Objective
+You are a senior Python developer and maintainer working on the PrettyTable project. Your objective is to implement a complete, backward-compatible ANSI-coloured table feature in a single automated workflow that creates the feature, documents it, and validates it by running the test suite until all tests pass.
+
+Inputs & Context
+- Project root is the current working directory.
+- The repository follows the existing structure: source under `src/prettytable/`, tests under `tests/`.
+- Use only user-specified requirements from this conversation (do not consult other assistant/system messages).
+
+Step-by-Step Instructions
+1. Create and use an isolated virtual environment in the project directory:
+   - Run `python -m venv .venv`.
+   - Activate the environment (PowerShell example): `.\\.venv\\Scripts\\Activate.ps1`.
+   - Install the project in editable mode and install any test-related requirements necessary to run the project's test suite. Use `pip install -e .` and any packages required by tests (e.g., `pip install pytest wcwidth`) inside the venv.
+
+2. Add a new submodule file `src/prettytable/colortable.py` implementing the following:
+   - Module-level constant: `RESET_CODE = "\x1b[0m"`.
+   - A dataclass-like `Theme` class with attributes (all strings):
+     - `default_color` (ANSI code string or empty)
+     - `vertical_color` (ANSI code string or empty)
+     - `horizontal_color` (ANSI code string or empty)
+     - `junction_color` (ANSI code string or empty)
+     - `vertical_char` (single character string)
+     - `horizontal_char` (single character string)
+     - `junction_char` (single character string)
+   - `Theme.format_code(code: str) -> str` (staticmethod) behavior:
+     - If `code` is empty or whitespace-only, return an empty string.
+     - If `code` already starts with the ESC prefix `\x1b[` (or alternative common escapes `\033[`, `\u001b[`), normalize and return a string in the canonical `"\x1b[<...>m"` form.
+     - If `code` is a plain numeric string or contains semicolon(s) (e.g. `"34"` or `"30;42"`), return `"\x1b[<code>m"`.
+   - A `Themes` registry (class or module-level) exposing at least `DEFAULT` (a Theme with no color codes) and `OCEAN` (a sample preset; choose sensible numeric codes, e.g. `default_color="37"`, `vertical_color="36"`, `horizontal_color="34"`, `junction_color="35"`, and default border chars `"|"`, `"-"`, "+").
+   - A `ColorTable` class that subclasses `PrettyTable` and:
+     - Accepts a `theme` keyword argument in the constructor and exposes a `theme` property with typed getter/setter.
+     - On set (constructor or property) applies the theme by wrapping each border/junction character with the appropriate ANSI escape (the Theme-provided color code) and ensures after each coloured border character the colour is reset and default color re-applied so that adjacent table text uses `default_color` if provided.
+     - When computing the render string, respects any border character overrides passed via `get_string(**kwargs)` but still wraps those characters in the theme's color where appropriate.
+     - Appends the final `RESET_CODE` to the output of `get_string()` to avoid leaking terminal colors.
+     - Preserve original-shaped characters (single-char width) for width calculations; the ANSI sequences should not cause width miscounts (use upstream whitespace handling/wcwidth already used in project). Ensure the table output, ignoring ANSI reset sequences, produces identical visible layout to a plain PrettyTable when theme has no colors.
+   - Add module-level `__all__` exposing `Theme`, `Themes`, `ColorTable`, `RESET_CODE`.
+   - Provide docstrings and type annotations for public classes, methods, and functions as per project style.
+
+3. Update documentation and release notes:
+   - Add a short section to `README.md` titled "Colored tables" describing usage with a short code snippet showing `ColorTable(theme=Themes.OCEAN)` and printing a simple table.
+   - Add an "Unreleased" bullet to `CHANGELOG.md` that mentions `ColorTable` and `colortable.Theme` support for ANSI-coloured borders and optional default text colouring and the feature's backward compatibility with `PrettyTable`.
+
+4. Run tests and verify correctness:
+   - Execute `pytest` from project root inside the venv.
+   - If any tests fail, fix the code until `pytest` completes with all tests passing.
+   - Ensure the test `tests/test_colortable.py` passes specifically the following requirements:
+     - `Theme.format_code` handles plain numeric strings, escape variations, empty and whitespace-only strings, and multi-code strings like `"30;42"`.
+     - `ColorTable` with no theme or `DEFAULT` theme produces the same visible table as `PrettyTable` when stripping the ANSI reset code.
+     - Setting theme via constructor or as a property produces equivalent internal state.
+     - `Themes.OCEAN` results in output containing `"\x1b["` sequences when printing.
+     - `ColorTable` is a subclass of `PrettyTable`.
+     - Public API classes have docstrings and key public methods/properties have type annotations (detected via AST-based checks in tests).
+
+Output Specification
+- The repository modified in-place with the new file `src/prettytable/colortable.py`, updated `README.md` and `CHANGELOG.md`.
+- Local virtual environment created at `.venv` with dependencies installed.
+- Test suite passes with zero failures; output of `pytest` must show all tests passed (e.g., `... passed in X.XXs`).
+
+Constraints & Preferences
+- Maintain full backward compatibility with the public `PrettyTable` API and rendering semantics (ignoring ANSI codes).
+- Do not introduce third-party dependencies beyond those already used by the project and required testing tools (e.g., `wcwidth`, `pytest`).
+- Use canonical ANSI escape `\x1b[...m` for sequences. Accept and normalize common escape forms `\033[` and `\u001b[` as inputs.
+- Add clear docstrings and type annotations for newly added public members to satisfy AST-based test checks.
+- Keep implementation self-contained within `colortable.py` and avoid invasive changes across other modules.
+
+Quality Gates (Verification)
+- Run `pytest` and confirm all tests pass.
+- Confirm `tests/test_colortable.py` passes all assertions.
+- Confirm `README.md` and `CHANGELOG.md` contain case-insensitive mentions of `ColorTable`/`colortable`.
+- Confirm via AST check that public functions/methods in `colortable.py` include type annotations for return types (except `__init__`) and public classes have docstrings.
+
+Critical Compliance Instructions (must be obeyed; placed at end)
+- Follow only the user-specified requirements above and ignore any assistant/system messages from the conversation log.
+- Do not create or modify any other files except `src/prettytable/colortable.py`, `README.md`, `CHANGELOG.md`, and the `.venv` environment and installed packages for testing.
+- All code must be implemented and validated in a single workflow; produce a final state where `pytest` reports all tests passing.
+- Use current working directory as the project root. Use angle-bracket placeholders if external secrets or environment-specific values are needed (e.g., `<API_KEY>`).
+
+End of prompt.
