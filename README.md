@@ -587,6 +587,66 @@ will print:
 </table>
 ```
 
+## ColorTable — Colored Tables with ANSI Codes
+
+For terminals that support ANSI color codes, the `ColorTable` class lets you create
+tables with colored borders and junctions. A `Theme` defines the color scheme, and the
+library includes preset themes.
+
+Here's a simple example using the built-in `OCEAN` theme:
+
+```python
+from prettytable import PrettyTable
+from prettytable.colortable import ColorTable, Themes
+
+# Create a ColorTable and apply the OCEAN theme (cyan/navy colors)
+table = ColorTable(theme=Themes.OCEAN)
+table.field_names = ["Name", "Age", "City"]
+table.add_row(["Alice", 28, "New York"])
+table.add_row(["Bob", 35, "Los Angeles"])
+table.add_row(["Charlie", 42, "Chicago"])
+
+print(table.get_string())
+```
+
+### Custom Themes
+
+You can create your own color themes by building a `Theme` instance with ANSI color codes:
+
+```python
+from prettytable.colortable import ColorTable, Theme
+
+# Create a custom red theme
+red_theme = Theme(
+    default_color="31",           # Red
+    junction_color="31",          # Red junctions
+    vertical_color="31",          # Red vertical lines
+    horizontal_color="31",        # Red horizontal lines
+)
+
+table = ColorTable(theme=red_theme)
+table.field_names = ["A", "B"]
+table.add_row([1, 2])
+print(table.get_string())
+```
+
+The color codes are standard ANSI codes (e.g., `"31"` for red, `"32"` for green). You can
+also pass the full escape sequence (e.g., `"\x1b[31m"`), or leave a color empty to use
+the terminal's default.
+
+### Themes Registry
+
+The `Themes` class provides preset themes:
+
+- `Themes.DEFAULT` — No colors (plain table, useful for compatibility)
+- `Themes.OCEAN` — Cyan and navy colors for a calm, oceanic appearance
+
+### Backward Compatibility
+
+`ColorTable` is a drop-in subclass of `PrettyTable`, so all existing `PrettyTable` code
+works unchanged. If you don't specify a theme, `ColorTable` behaves identically to
+`PrettyTable`.
+
 ### Miscellaneous things
 
 #### Copying a table
